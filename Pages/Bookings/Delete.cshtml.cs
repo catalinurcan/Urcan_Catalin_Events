@@ -29,7 +29,7 @@ namespace Urcan_Catalin_Events.Pages.Bookings
                 return NotFound();
             }
 
-            var booking = await _context.Booking.FirstOrDefaultAsync(m => m.Id == id);
+            var booking = await _context.Booking.FirstOrDefaultAsync(m => m.ID == id);
 
             if (booking == null)
             {

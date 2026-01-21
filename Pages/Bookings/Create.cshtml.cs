@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using Urcan_Catalin_Events.Data;
 using Urcan_Catalin_Events.Models;
 
@@ -21,7 +22,15 @@ namespace Urcan_Catalin_Events.Pages.Bookings
 
         public IActionResult OnGet()
         {
-        ViewData["EventId"] = new SelectList(_context.Event, "ID", "ID");
+        //ViewData["EventId"] = new SelectList(_context.Event, "ID", "ID");
+        //    return Page();
+
+            var eventList = _context.Event.Select(x => new { x.ID, x.Title });
+            //var userList = _context.User.Select(y => new { y.ID, y.FullName });
+
+            ViewData["EventID"] = new SelectList(eventList, "ID", "Title");
+            ViewData["UserID"] = new SelectList(_context.User, "ID","FullName");
+            //ViewData["UserID"] = new SelectList(userList, "ID", "FullName");
             return Page();
         }
 

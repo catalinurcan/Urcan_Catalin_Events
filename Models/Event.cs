@@ -20,5 +20,6 @@ namespace Urcan_Catalin_Events.Models
 
         public int TotalSeats { get; set; }
         public int AvailableSeats { get; set; }
+        public ICollection<Booking>? Bookings { get; set; }
     }
 }

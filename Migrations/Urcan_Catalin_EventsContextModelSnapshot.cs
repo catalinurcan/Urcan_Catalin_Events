@@ -24,27 +24,28 @@ namespace Urcan_Catalin_Events.Migrations
 
             modelBuilder.Entity("Urcan_Catalin_Events.Models.Booking", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<DateTime>("BookedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("EventId")
+                    b.Property<int?>("EventID")
                         .HasColumnType("int");
 
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("UserID")
+                        .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.HasKey("ID");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("EventID");
 
-                    b.ToTable("Booking", (string)null);
+                    b.HasIndex("UserID");
+
+                    b.ToTable("Booking");
                 });
 
             modelBuilder.Entity("Urcan_Catalin_Events.Models.Event", b =>
@@ -81,18 +82,61 @@ namespace Urcan_Catalin_Events.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Event", (string)null);
+                    b.ToTable("Event");
+                });
+
+            modelBuilder.Entity("Urcan_Catalin_Events.Models.User", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Adress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("User");
                 });
 
             modelBuilder.Entity("Urcan_Catalin_Events.Models.Booking", b =>
                 {
                     b.HasOne("Urcan_Catalin_Events.Models.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .WithMany("Bookings")
+                        .HasForeignKey("EventID");
+
+                    b.HasOne("Urcan_Catalin_Events.Models.User", "User")
+                        .WithMany("Bookings")
+                        .HasForeignKey("UserID");
 
                     b.Navigation("Event");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Urcan_Catalin_Events.Models.Event", b =>
+                {
+                    b.Navigation("Bookings");
+                });
+
+            modelBuilder.Entity("Urcan_Catalin_Events.Models.User", b =>
+                {
+                    b.Navigation("Bookings");
                 });
 #pragma warning restore 612, 618
         }

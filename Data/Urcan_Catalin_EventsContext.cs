@@ -16,5 +16,6 @@ namespace Urcan_Catalin_Events.Data
 
         public DbSet<Urcan_Catalin_Events.Models.Event> Event { get; set; } = default!;
         public DbSet<Urcan_Catalin_Events.Models.Booking> Booking { get; set; } = default!;
+        public DbSet<Urcan_Catalin_Events.Models.User> User { get; set; } = default!;
     }
 }

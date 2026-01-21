@@ -23,7 +23,7 @@ namespace Urcan_Catalin_Events.Pages.Bookings
 
         public async Task OnGetAsync()
         {
-            Booking = await _context.Booking.ToListAsync();
+            Booking = await _context.Booking.Include(b => b.Event).Include(x => x.User).ToListAsync();
         }
     }
 }

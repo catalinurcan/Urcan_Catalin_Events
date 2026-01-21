@@ -30,7 +30,7 @@ namespace Urcan_Catalin_Events.Pages.Bookings
                 return NotFound();
             }
 
-            var booking =  await _context.Booking.FirstOrDefaultAsync(m => m.Id == id);
+            var booking =  await _context.Booking.FirstOrDefaultAsync(m => m.ID == id);
             if (booking == null)
             {
                 return NotFound();
@@ -57,7 +57,7 @@ namespace Urcan_Catalin_Events.Pages.Bookings
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!BookingExists(Booking.Id))
+                if (!BookingExists(Booking.ID))
                 {
                     return NotFound();
                 }
@@ -72,7 +72,7 @@ namespace Urcan_Catalin_Events.Pages.Bookings
 
         private bool BookingExists(int id)
         {
-            return _context.Booking.Any(e => e.Id == id);
+            return _context.Booking.Any(e => e.ID == id);
         }
     }
 }
