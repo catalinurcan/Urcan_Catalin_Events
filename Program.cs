@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Urcan_Catalin_Events.Data;
+using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -8,6 +9,11 @@ builder.Services.AddRazorPages();
 builder.Services.AddDbContext<Urcan_Catalin_EventsContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Urcan_Catalin_EventsContext") ?? throw new InvalidOperationException("Connection string 'Urcan_Catalin_EventsContext' not found.")));
 
+builder.Services.AddDbContext<LibraryIdentityContext>(options =>
+options.UseSqlServer(builder.Configuration.GetConnectionString("Urcan_Catalin_EventsContext") ?? throw new InvalidOperationException("Connection string 'Urcan_Catalin_EventsContext' not found.")));
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+options.SignIn.RequireConfirmedAccount = true)
+ .AddEntityFrameworkStores<LibraryIdentityContext>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
